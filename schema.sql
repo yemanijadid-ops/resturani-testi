@@ -1,0 +1,19 @@
+CREATE TABLE IF NOT EXISTS sources (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  url TEXT NOT NULL UNIQUE,
+  active INTEGER NOT NULL DEFAULT 1,
+  last_hash TEXT,
+  last_links TEXT,
+  last_checked TEXT,
+  last_error TEXT
+);
+
+CREATE TABLE IF NOT EXISTS alerts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  source_id INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  new_links TEXT,
+  seen INTEGER NOT NULL DEFAULT 0
+);

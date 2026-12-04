@@ -1,0 +1,13 @@
+name = "perfume-radar"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# بعد از ساخت دیتابیس، مقدار database_id رو اینجا جایگزین کن
+[[d1_databases]]
+binding = "DB"
+database_name = "radar-db"
+database_id = "3dba6119-329f-43aa-91cf-4b9ee72cedfc"
+
+# هر ۳ ساعت یک بار لینک‌ها چک می‌شن
+[triggers]
+crons = ["0 */3 * * *"]
