@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- CSP: single-file template needs 'unsafe-inline'. When you split JS/CSS into files, drop it and use script-src 'self'. -->
+  <title>Admin — پنل مدیریت</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'" />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/admin.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-logo">🔐</div>
+      <h1 data-i18n="loginTitle">Admin Panel</h1>
+      <p data-i18n="loginHint">Enter any password to continue</p>
+      <div class="field">
+        <label for="password" data-i18n="labelPassword">Password</label>
+        <input type="password" id="password" autocomplete="current-password" required />
+      </div>
+      <p class="login-error hidden" id="loginError" role="alert"></p>
+      <button type="submit" class="btn-primary" data-i18n="btnLogin">Sign in</button>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="dot"></span>
+        <span data-i18n="adminTitle">Admin Panel</span>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-toggle">
+          <button type="button" data-lang="fa" class="active">فا</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn-logout" id="btnLogout" data-i18n="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <nav class="sidebar">
+        <button type="button" class="nav-tab active" data-panel="dashboard">
+          <span class="icon">📊</span>
+          <span data-i18n="tabDashboard">Dashboard</span>
+        </button>
+        <button type="button" class="nav-tab" data-panel="menu">
+          <span class="icon">📝</span>
+          <span data-i18n="tabEditMenu">Edit menu</span>
+        </button>
+        <button type="button" class="nav-tab" data-panel="tables">
+          <span class="icon">🔳</span>
+          <span data-i18n="tabTables">Tables & QR</span>
+        </button>
+      </nav>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <div class="panel active" id="panel-dashboard">
+          <h1 class="page-title" data-i18n="dashboardTitle">Dashboard</h1>
+          <div class="summary-grid" id="summaryGrid"></div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h2 data-i18n="chartTitle">Sales by dish</h2>
+              <div class="metric-toggle">
+                <button type="button" class="active" data-metric="revenue" data-i18n="metricRevenue">Revenue</button>
+                <button type="button" data-metric="profit" data-i18n="metricProfit">Profit</button>
+              </div>
+            </div>
+            <div class="chart-body">
+              <div class="chart-svg-wrap" id="chartWrap">
+                <svg id="donutSvg" viewBox="0 0 200 200"></svg>
+                <div class="chart-center-label">
+                  <div class="center-value" id="centerValue">—</div>
+                  <div class="center-sub" id="centerSub"></div>
+                </div>
+              </div>
+              <div class="legend" id="legend"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT MENU -->
+        <div class="panel" id="panel-menu">
+          <div class="menu-toolbar">
+            <h1 class="page-title" style="margin:0" data-i18n="editMenuTitle">Edit menu</h1>
+            <button type="button" class="btn-add" id="btnShowAdd">+ <span data-i18n="btnAddItem">Add item</span></button>
+          </div>
+
+          <div class="add-form" id="addForm">
+            <h3 data-i18n="addItemTitle">New item</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label data-i18n="labelCategory">Category</label>
+                <select id="addCategory"></select>
+              </div>
+              <div class="field"></div>
+              <div class="field">
+                <label data-i18n="labelNameFa">Name (Persian)</label>
+                <input type="text" id="addNameFa" />
+              </div>
+              <div class="field">
+                <label data-i18n="labelNameEn">Name (English)</label>
+                <input type="text" id="addNameEn" />
+              </div>
+              <div class="field full">
+                <label data-i18n="labelDescFa">Description (Persian)</label>
+                <input type="text" id="addDescFa" />
+              </div>
+              <div class="field full">
+                <label data-i18n="labelDescEn">Description (English)</label>
+                <input type="text" id="addDescEn" />
+              </div>
+              <div class="field">
+                <label data-i18n="labelPrice">Price</label>
+                <input type="number" id="addPrice" min="0" step="1000" />
+              </div>
+              <div class="field">
+                <label data-i18n="labelCost">Cost</label>
+                <input type="number" id="addCost" min="0" step="1000" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="btnCancelAdd" data-i18n="btnCancel">Cancel</button>
+              <button type="button" class="btn-primary" style="width:auto" id="btnCreateItem" data-i18n="btnCreate">Create</button>
+            </div>
+          </div>
+
+          <div id="menuEditor"></div>
+        </div>
+
+        <!-- TABLES & QR -->
+        <div class="panel" id="panel-tables">
+          <div class="menu-toolbar">
+            <h1 class="page-title" style="margin:0" data-i18n="tablesTitle">Tables & QR</h1>
+            <div class="toolbar-actions">
+              <button type="button" class="btn-secondary" id="btnPrintTables" data-i18n="btnPrint">Print all</button>
+              <button type="button" class="btn-add" id="btnShowAddTable">+ <span data-i18n="btnAddTable">Add table</span></button>
+            </div>
+          </div>
+          <p class="help-note" data-i18n="qrHelp"></p>
+
+          <div class="add-form" id="addTableForm">
+            <h3 data-i18n="addTableTitle">New table</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="addTableNo" data-i18n="labelTableNo">Table number</label>
+                <input type="number" id="addTableNo" min="1" max="999" step="1" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="addTableLabel" data-i18n="labelTableLabel">Label (optional)</label>
+                <input type="text" id="addTableLabel" maxlength="30" />
+              </div>
+              <div class="field full">
+                <label for="addTableQr" data-i18n="labelQrImage">QR image (optional)</label>
+                <input type="file" id="addTableQr" accept="image/png,image/jpeg,image/webp" />
+                <img id="addQrPreview" class="qr-preview hidden" alt="" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="btnCancelAddTable" data-i18n="btnCancel">Cancel</button>
+              <button type="button" class="btn-primary" style="width:auto" id="btnCreateTable" data-i18n="btnCreate">Create</button>
+            </div>
+          </div>
+
+          <div class="tables-grid" id="tablesGrid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox"><img alt="QR" /></div>
+  <div class="chart-tooltip" id="chartTooltip"></div>
+  <div class="toast" id="toast"></div>
+
+  <script src="/config.js"></script>
+  <script src="/assets/sb.js"></script>
+  <script src="/assets/admin-api.js"></script>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

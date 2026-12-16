@@ -1,0 +1,23 @@
+{
+  // دیپلوی:  npx wrangler deploy
+  "name": "restaurant-site",
+  "main": "./public/_worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "restaurant-db",
+      "database_id": "REPLACE-WITH-ID-FROM-wrangler-d1-create"
+    }
+  ],
+  "vars": {
+    // اول mock (فقط تست؛ بدون پول)، قبل از باز کردن سایت: zarinpal
+    "PAYMENT_MODE": "mock"
+  }
+  // رمزها اینجا نیستند؛ با  npx wrangler secret put ADMIN_PASSWORD  و  KITCHEN_PASSWORD
+}

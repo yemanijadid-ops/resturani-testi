@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- CSP: single-file template needs 'unsafe-inline'. When you split JS/CSS into files, drop it and use script-src 'self'. -->
+  <title>Kitchen Panel — پنل آشپزخانه</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'" />
+  <link rel="stylesheet" href="/assets/fonts.css" />
+  <link rel="stylesheet" href="/assets/kitchen.css" />
+</head>
+<body>
+  <!-- LOGIN (kitchen staff only) -->
+  <div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+      <div class="login-logo">🍳</div>
+      <h1 data-i18n="loginTitle">Kitchen login</h1>
+      <p class="login-hint" data-i18n="loginHint">Demo PIN: 1234</p>
+      <div>
+        <label for="pin" data-i18n="labelPin">PIN</label>
+        <input type="password" id="pin" autocomplete="current-password" maxlength="72" required />
+      </div>
+      <p class="login-error hidden" id="loginError" role="alert"></p>
+      <button type="submit" class="btn-login" data-i18n="btnLogin">Sign in</button>
+    </form>
+  </div>
+
+  <div class="app locked" id="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-brand" id="restaurantName">Restaurant Name</div>
+      <div class="topbar-center">
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="fa" class="active">فا</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="btn-logout" id="btnLogout" data-i18n="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <div class="main">
+      <!-- Sidebar / Tabs -->
+      <nav class="sidebar" id="sidebar">
+        <button type="button" class="tab active" data-tab="active-oldest">
+          <span class="tab-label" data-i18n="tabActiveOldest">Active (oldest first)</span>
+          <span class="tab-badge" id="badgeActive">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="active-newest">
+          <span class="tab-label" data-i18n="tabActiveNewest">Active (newest first)</span>
+          <span class="tab-badge" id="badgeActive2">0</span>
+        </button>
+        <button type="button" class="tab" data-tab="history">
+          <span class="tab-label" data-i18n="tabHistory">History</span>
+          <span class="tab-badge" id="badgeHistory">0</span>
+        </button>
+      </nav>
+
+      <!-- Order board -->
+      <div class="board-area">
+        <div class="board" id="board" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/config.js"></script>
+  <script src="/assets/sb.js"></script>
+  <script src="/assets/kitchen-api.js"></script>
+  <script src="/assets/kitchen.js"></script>
+</body>
+</html>

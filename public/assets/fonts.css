@@ -1,0 +1,7 @@
+/* فونت وزیرمتن را (طبق README) در /assets/fonts/Vazirmatn.woff2 بگذارید. اگر نباشد، فونت سیستم استفاده می‌شود. */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/assets/fonts/Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
